@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ResumeScan AI</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+<div class="bg3"></div>
+
+<div class="container">
+
+<header>
+
+<div>
+
+<h1>
+
+ResumeScan AI
+
+</h1>
+
+<p>
+
+Smart ATS Resume Analyzer
+
+</p>
+
+</div>
+
+<div class="badge">
+
+🟢 Ready
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<h2>
+
+Land Your Dream Job 🚀
+
+</h2>
+
+<p>
+
+Analyze your resume before recruiters do.
+
+</p>
+
+</section>
+
+<div class="upload-card">
+
+<div class="icon">
+
+📄
+
+</div>
+
+<h3>
+
+Upload Resume
+
+</h3>
+
+<p>
+
+Drag & Drop or Browse PDF
+
+</p>
+
+<input
+type="file"
+id="resume"
+accept=".pdf"
+hidden>
+
+<label
+for="resume"
+class="upload-btn">
+
+Choose PDF
+
+</label>
+
+<div
+id="fileName">
+
+No file selected
+
+</div>
+
+<button
+id="analyzeBtn">
+
+Analyze Resume
+
+</button>
+
+</div>
+
+<div
+id="loading"
+class="hidden">
+
+<div class="loader"></div>
+
+<p>
+
+Analyzing Resume...
+
+</p>
+
+</div>
+
+<div
+id="dashboard"
+class="hidden">
+
+<div class="cards">
+
+<div class="card">
+
+<h4>
+
+ATS Score
+
+</h4>
+
+<div id="scoreCircle">
+
+<span>
+
+0%
+
+</span>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Skills
+
+</h4>
+
+<h2
+id="skillsCount">
+
+0
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Missing
+
+</h4>
+
+<h2
+id="missingCount">
+
+0
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>
+
+Resume
+
+</h4>
+
+<h2
+id="level">
+
+-
+
+</h2>
+
+</div>
+
+</div>
+
+<div class="results">
+
+<div class="panel">
+
+<h3>
+
+Detected Skills
+
+</h3>
+
+<ul
+id="skillsList">
+
+</ul>
+
+</div>
+
+<div class="panel">
+
+<h3>
+
+Missing Skills
+
+</h3>
+
+<ul
+id="missingList">
+
+</ul>
+
+</div>
+
+<div class="panel">
+
+<h3>
+
+Suggestions
+
+</h3>
+
+<ul
+id="suggestions">
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+Made with ❤️ by <b>Adil</b>
+
+<br>
+
+
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
