@@ -1,81 +1,46 @@
 const express = require("express");
 const multer = require("multer");
 const pdf = require("pdf-parse");
-const fs = require("fs");
 const path = require("path");
 
 const app = express();
 
 app.use(express.static("public"));
 
-const storage = multer.diskStorage({
-
-    destination: function(req,file,cb){
-
-        cb(null,"uploads/");
-
-    },
-
-    filename:function(req,file,cb){
-
-        cb(null,Date.now()+"-"+file.originalname);
-
-    }
-
-});
-
 const upload = multer({
-
-    storage
-
+    storage: multer.memoryStorage()
 });
 
-app.get("/",(req,res)=>{
-
-    res.sendFile(path.join(__dirname,"public","index.html"));
-
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-app.post("/upload",upload.single("resume"),async(req,res)=>{
+app.post("/upload", upload.single("resume"), async (req, res) => {
 
-    try{
+    try {
 
-        const dataBuffer = fs.readFileSync(req.file.path);
-
-        const pdfData = await pdf(dataBuffer);
-
-        fs.unlinkSync(req.file.path);
+        const pdfData = await pdf(req.file.buffer);
 
         res.json({
-
-            success:true,
-
-            text:pdfData.text
-
+            success: true,
+            text: pdfData.text
         });
 
-    }
-
-    catch(error){
+    } catch (error) {
 
         console.log(error);
 
         res.status(500).json({
-
-            success:false,
-
-            message:"Unable to read PDF."
-
+            success: false,
+            message: error.message
         });
 
     }
 
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT,()=>{
-
+app.listen(PORT, () => {
     console.log(`Server Running On Port ${PORT}`);
-
 });

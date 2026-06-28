@@ -25,6 +25,7 @@ const missingList = document.getElementById("missingList");
 
 const suggestions = document.getElementById("suggestions");
 
+
 /* ===========================
    Resume Text
 =========================== */
